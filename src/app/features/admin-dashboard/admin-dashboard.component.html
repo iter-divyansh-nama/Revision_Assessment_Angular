@@ -1,0 +1,245 @@
+<div class="dashboard">
+  <!-- Animated background -->
+  <div class="bg-effects">
+    <div class="grid-overlay"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="matrix-rain"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="dashboard-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="logo-hex">⬡</span>
+          <div class="logo-pulse"></div>
+          <div class="logo-pulse logo-pulse-2"></div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NEXUS</span>
+          <span class="brand-badge">ADMIN CONSOLE</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-indicator status-admin">
+          <span class="status-dot"></span>
+          <span class="status-text">ROOT ACCESS</span>
+        </div>
+        <button class="btn-logout" id="admin-logout-btn" (click)="logout()">
+          <span class="logout-icon">⏻</span>
+          <span>TERMINATE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-content">
+    @if (user$ | async; as user) {
+      <!-- Admin Hero Section -->
+      <section class="hero-section">
+        <div class="hero-card">
+          <div class="hero-bg-pattern"></div>
+          <div class="hero-corner hero-corner-tl"></div>
+          <div class="hero-corner hero-corner-tr"></div>
+          <div class="hero-corner hero-corner-bl"></div>
+          <div class="hero-corner hero-corner-br"></div>
+          <div class="hero-content">
+            <div class="avatar-container">
+              @if (user.avatar) {
+                <img class="avatar" [src]="user.avatar" [alt]="user.name" />
+              } @else {
+                <div class="avatar avatar-placeholder">
+                  <span>{{ user.name?.charAt(0) || '?' }}</span>
+                </div>
+              }
+              <div class="avatar-ring"></div>
+              <div class="avatar-ring avatar-ring-2"></div>
+              <div class="avatar-glow"></div>
+              <div class="avatar-crown">👑</div>
+            </div>
+            <div class="hero-info">
+              <div class="welcome-label">
+                <span class="welcome-icon">⚡</span>
+                SYSTEM ADMINISTRATOR
+              </div>
+              <h1 class="hero-name">{{ user.name }}</h1>
+              <p class="hero-email">{{ user.email }}</p>
+              <div class="hero-badges">
+                <span class="badge badge-admin-role">
+                  <span class="badge-dot"></span>
+                  {{ user.role }}
+                </span>
+                <span class="badge badge-clearance">
+                  <span class="badge-icon">🔓</span>
+                  CLEARANCE ∞
+                </span>
+                <span class="badge badge-threat">
+                  <span class="badge-icon">🛡️</span>
+                  THREAT: LOW
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Stats Row -->
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-value stat-cyan" id="admin-stat-users">1,847</span>
+              <span class="stat-label">TOTAL USERS</span>
+              <span class="stat-change stat-up">↑ 12%</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value stat-purple" id="admin-stat-products">342</span>
+              <span class="stat-label">PRODUCTS</span>
+              <span class="stat-change stat-up">↑ 8%</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value stat-pink" id="admin-stat-revenue">$48.2K</span>
+              <span class="stat-label">REVENUE</span>
+              <span class="stat-change stat-up">↑ 24%</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value stat-green" id="admin-stat-uptime">99.9%</span>
+              <span class="stat-label">UPTIME</span>
+              <span class="stat-change stat-neutral">→ 0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Feature Cards Grid -->
+      <section class="features-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-accent">⚡</span>
+            CONTROL MODULES
+          </h2>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="grid">
+          <div class="feature-card card-users" id="admin-card-users">
+            <div class="card-shine"></div>
+            <div class="card-icon-wrap">
+              <div class="card-icon">👥</div>
+              <div class="card-icon-ring"></div>
+            </div>
+            <h3>Manage Users</h3>
+            <p>Control access, roles, and permissions across the entire platform infrastructure.</p>
+            <div class="card-footer">
+              <span class="card-tag">1,847 users</span>
+              <span class="card-arrow">→</span>
+            </div>
+            <div class="card-glow-line"></div>
+          </div>
+
+          <div class="feature-card card-products" id="admin-card-products">
+            <div class="card-shine"></div>
+            <div class="card-icon-wrap">
+              <div class="card-icon">🏷️</div>
+              <div class="card-icon-ring"></div>
+            </div>
+            <h3>Manage Products</h3>
+            <p>Add, update, or remove products from the catalog with real-time inventory sync.</p>
+            <div class="card-footer">
+              <span class="card-tag">342 active</span>
+              <span class="card-arrow">→</span>
+            </div>
+            <div class="card-glow-line"></div>
+          </div>
+
+          <div class="feature-card card-reports" id="admin-card-reports">
+            <div class="card-shine"></div>
+            <div class="card-icon-wrap">
+              <div class="card-icon">📊</div>
+              <div class="card-icon-ring"></div>
+            </div>
+            <h3>Analytics</h3>
+            <p>Deep-dive into sales metrics, user behavior patterns, and performance dashboards.</p>
+            <div class="card-footer">
+              <span class="card-tag">Real-time</span>
+              <span class="card-arrow">→</span>
+            </div>
+            <div class="card-glow-line"></div>
+          </div>
+
+          <div class="feature-card card-settings" id="admin-card-settings">
+            <div class="card-shine"></div>
+            <div class="card-icon-wrap">
+              <div class="card-icon">⚙️</div>
+              <div class="card-icon-ring"></div>
+            </div>
+            <h3>System Config</h3>
+            <p>Configure application-wide settings, API keys, and security protocols.</p>
+            <div class="card-footer">
+              <span class="card-tag">12 configs</span>
+              <span class="card-arrow">→</span>
+            </div>
+            <div class="card-glow-line"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity Log Preview -->
+      <section class="activity-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-accent">◈</span>
+            RECENT ACTIVITY
+          </h2>
+          <span class="section-line"></span>
+        </div>
+
+        <div class="activity-feed">
+          <div class="activity-item">
+            <div class="activity-dot activity-dot-green"></div>
+            <div class="activity-content">
+              <span class="activity-text">New user registration: <strong>alex&#64;example.com</strong></span>
+              <span class="activity-time">2 min ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot activity-dot-blue"></div>
+            <div class="activity-content">
+              <span class="activity-text">Product catalog updated: <strong>+15 items</strong></span>
+              <span class="activity-time">18 min ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot activity-dot-purple"></div>
+            <div class="activity-content">
+              <span class="activity-text">System backup completed: <strong>284 MB</strong></span>
+              <span class="activity-time">1 hour ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot activity-dot-cyan"></div>
+            <div class="activity-content">
+              <span class="activity-text">Security scan passed: <strong>No threats detected</strong></span>
+              <span class="activity-time">3 hours ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Box -->
+      <section class="info-section">
+        <div class="info-box">
+          <div class="info-icon">🛡️</div>
+          <div class="info-content">
+            <strong>Security Protocol:</strong> This zone requires
+            <code>adminGuard</code> clearance — only users with
+            <code>role: admin</code> can access. Unauthorized users are
+            redirected to <code>/unauthorized</code>.
+          </div>
+        </div>
+      </section>
+    }
+  </main>
+</div>

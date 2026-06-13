@@ -1,0 +1,31 @@
+<div class="unauthorized-page">
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
+  <div class="scanlines"></div>
+  <div class="unauthorized-card">
+    <div class="card-border"></div>
+    <div class="card-inner">
+      <div class="icon-container">
+        <div class="icon-ring"></div>
+        <div class="icon">🚫</div>
+      </div>
+      <h1 class="glitch-text" data-text="ACCESS DENIED">ACCESS DENIED</h1>
+      <p>Insufficient clearance level. This sector requires <strong>Admin</strong> privileges.</p>
+      <div class="terminal-box">
+        <span class="terminal-prompt">&gt;</span>
+        <span class="terminal-text">Error: ROLE_MISMATCH — redirect initiated...</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="go-dashboard-btn" (click)="goToMyDashboard()">
+          <span>MY DASHBOARD</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn btn-secondary" id="unauth-logout-btn" (click)="logout()">
+          <span>DISCONNECT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="auth-page">
+  <!-- Animated background particles -->
+  <div class="cyber-grid"></div>
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <!-- Scanlines overlay -->
+  <div class="scanlines"></div>
+
+  <div class="auth-card" id="login-card">
+    <!-- Glowing border effect -->
+    <div class="card-glow"></div>
+    <div class="card-inner">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <div class="logo-ring">
+            <div class="logo-ring-inner"></div>
+            <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="title-glitch" data-text="SYSTEM ACCESS">SYSTEM ACCESS</h1>
+        <p class="subtitle">
+          <span class="typing-text">Authenticate to enter the mainframe</span>
+          <span class="cursor-blink">|</span>
+        </p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-group">
+          <label for="email">
+            <span class="label-icon">◈</span> EMAIL ID
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="user&#64;system.io"
+              autocomplete="email"
+              [class.invalid]="email?.invalid && email?.touched"
+              [class.has-value]="email?.value"
+            />
+            <div class="input-glow"></div>
+            <div class="input-scanline"></div>
+          </div>
+          @if (email?.invalid && email?.touched) {
+            <span class="field-error">
+              <span class="error-icon">⚠</span> Invalid email protocol detected
+            </span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            <span class="label-icon">◈</span> ACCESS KEY
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [class.invalid]="password?.invalid && password?.touched"
+              [class.has-value]="password?.value"
+            />
+            <div class="input-glow"></div>
+            <div class="input-scanline"></div>
+          </div>
+          @if (password?.invalid && password?.touched) {
+            <span class="field-error">
+              <span class="error-icon">⚠</span> Minimum 4 character encryption required
+            </span>
+          }
+        </div>
+
+        @if (error$ | async; as error) {
+          <div class="alert alert-error">
+            <span class="alert-icon">✕</span>
+            <span>{{ error }}</span>
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary" id="login-submit-btn" [disabled]="(isLoading$ | async)">
+          @if (isLoading$ | async) {
+            <span class="spinner"></span>
+            <span>AUTHENTICATING...</span>
+          } @else {
+            <span class="btn-text">INITIALIZE SESSION</span>
+            <span class="btn-arrow">→</span>
+          }
+          <div class="btn-particles"></div>
+        </button>
+      </form>
+
+      <div class="demo-creds">
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-text">QUICK ACCESS PROTOCOLS</span>
+          <span class="divider-line"></span>
+        </div>
+        <div class="demo-buttons">
+          <button type="button" class="btn btn-demo btn-demo-user" id="demo-user-btn" (click)="fillDemoCredentials('customer')">
+            <span class="demo-icon">👤</span>
+            <span class="demo-label">User Mode</span>
+          </button>
+          <button type="button" class="btn btn-demo btn-demo-admin" id="demo-admin-btn" (click)="fillDemoCredentials('admin')">
+            <span class="demo-icon">⚡</span>
+            <span class="demo-label">Admin Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Holographic hexagon decoration -->
+  <div class="hex-decoration hex-left"></div>
+  <div class="hex-decoration hex-right"></div>
+</div>
